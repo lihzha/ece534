@@ -1,0 +1,175 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lerobot"
+version = "0.4.5"
+description = "Imitation Learning for Real-World Robotics"
+requires-python = ">=3.12"
+
+dependencies = [
+    # Hugging Face
+    "datasets>=4.0.0,<5.0.0",
+    "diffusers>=0.27.2,<0.36.0",
+    "huggingface-hub>=1.0.0,<2.0.0",
+    "accelerate>=1.10.0,<2.0.0",
+
+    # Core
+    "numpy>=2.0.0,<2.3.0",
+    "setuptools>=71.0.0,<81.0.0",
+    "cmake>=3.29.0.1,<4.2.0",
+    "packaging>=24.2,<26.0",
+
+    "torch>=2.2.1,<2.11.0",
+    "torchcodec>=0.2.1,<0.11.0; sys_platform != 'win32' and (sys_platform != 'linux' or (platform_machine != 'aarch64' and platform_machine != 'arm64' and platform_machine != 'armv7l')) and (sys_platform != 'darwin' or platform_machine != 'x86_64')",
+    "torchvision>=0.21.0,<0.26.0",
+
+    "einops>=0.8.0,<0.9.0",
+    "opencv-python-headless>=4.9.0,<4.13.0",
+    "av>=15.0.0,<16.0.0",
+    "jsonlines>=4.0.0,<5.0.0",
+    "pynput>=1.7.8,<1.9.0",
+    "pyserial>=3.5,<4.0",
+
+    "wandb>=0.24.0,<0.25.0",
+    "draccus==0.10.0",
+    "gymnasium>=1.1.1,<2.0.0",
+    "rerun-sdk>=0.24.0,<0.27.0",
+
+    "deepdiff>=7.0.1,<9.0.0",
+    "imageio[ffmpeg]>=2.34.0,<3.0.0",
+    "termcolor>=2.4.0,<4.0.0",
+]
+
+[project.optional-dependencies]
+
+# Motor backends
+feetech = ["feetech-servo-sdk>=1.0.0,<2.0.0"]
+dynamixel = ["dynamixel-sdk>=3.7.31,<3.9.0"]
+can-dep = ["python-can>=4.2.0,<5.0.0"]
+damiao = ["lerobot[can-dep]"]
+robstride = ["lerobot[can-dep]"]
+
+# Robot variants
+openarms = ["lerobot[damiao]"]
+gamepad = ["pygame>=2.5.1,<2.7.0", "hidapi>=0.14.0,<0.15.0"]
+hopejr = ["lerobot[feetech]", "pygame>=2.5.1,<2.7.0"]
+lekiwi = ["lerobot[feetech]", "pyzmq>=26.2.1,<28.0.0"]
+unitree_g1 = [
+    "pyzmq>=26.2.1,<28.0.0",
+    "onnxruntime>=1.16.0,<2.0.0",
+    "pin>=3.0.0,<4.0.0",
+    "meshcat>=0.3.0,<0.4.0",
+    "matplotlib>=3.10.3,<4.0.0",
+    "casadi>=3.6.0,<4.0.0",
+]
+reachy2 = ["reachy2_sdk>=1.0.15,<1.1.0"]
+kinematics = ["placo>=0.9.6,<0.9.17"]
+intelrealsense = [
+    "pyrealsense2>=2.55.1.6486,<2.57.0 ; sys_platform != 'darwin'",
+    "pyrealsense2-macosx>=2.54,<2.57.0 ; sys_platform == 'darwin'",
+]
+phone = ["hebi-py>=2.8.0,<2.12.0", "teleop>=0.1.0,<0.2.0", "fastapi<1.0", "scipy>=1.14.0,<2.0.0"]
+
+# Policies
+smolvla = [
+    "transformers>=5.3.0,<6.0.0",
+    "num2words>=0.5.14,<0.6.0",
+    "accelerate>=1.7.0,<2.0.0",
+    "safetensors>=0.4.3,<1.0.0",
+]
+peft = ["transformers>=5.3.0,<6.0.0", "peft>=0.18.0,<1.0.0"]
+
+# Simulation environments
+aloha = ["gym-aloha>=0.1.2,<0.2.0", "scipy>=1.14.0,<2.0.0"]
+pusht = ["gym-pusht>=0.1.5,<0.2.0", "pymunk>=6.6.0,<7.0.0"]
+libero = ["transformers>=5.3.0,<6.0.0", "hf-libero>=0.1.3,<0.2.0; sys_platform == 'linux'", "scipy>=1.14.0,<2.0.0"]
+metaworld = ["metaworld==3.0.0", "scipy>=1.14.0,<2.0.0"]
+
+# Development
+dev = ["pre-commit>=3.7.0,<5.0.0", "debugpy>=1.8.1,<1.9.0"]
+test = ["pytest>=8.1.0,<9.0.0", "pytest-timeout>=2.4.0,<3.0.0", "pytest-cov>=5.0.0,<8.0.0", "mock-serial>=0.0.1,<0.1.0 ; sys_platform != 'win32'"]
+
+[project.scripts]
+lerobot-calibrate="lerobot.scripts.lerobot_calibrate:main"
+lerobot-find-cameras="lerobot.scripts.lerobot_find_cameras:main"
+lerobot-find-port="lerobot.scripts.lerobot_find_port:main"
+lerobot-record="lerobot.scripts.lerobot_record:main"
+lerobot-replay="lerobot.scripts.lerobot_replay:main"
+lerobot-setup-motors="lerobot.scripts.lerobot_setup_motors:main"
+lerobot-teleoperate="lerobot.scripts.lerobot_teleoperate:main"
+lerobot-eval="lerobot.scripts.lerobot_eval:main"
+lerobot-train="lerobot.scripts.lerobot_train:main"
+lerobot-dataset-viz="lerobot.scripts.lerobot_dataset_viz:main"
+lerobot-info="lerobot.scripts.lerobot_info:main"
+lerobot-find-joint-limits="lerobot.scripts.lerobot_find_joint_limits:main"
+lerobot-imgtransform-viz="lerobot.scripts.lerobot_imgtransform_viz:main"
+lerobot-edit-dataset="lerobot.scripts.lerobot_edit_dataset:main"
+lerobot-setup-can="lerobot.scripts.lerobot_setup_can:main"
+
+[tool.setuptools.package-data]
+lerobot = ["envs/*.json"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "C4", "T20", "N", "UP", "SIM"]
+ignore = [
+    "E501",
+    "T201",
+    "T203",
+    "B008",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401", "F403"]
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+known-first-party = ["lerobot"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+docstring-code-format = true
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+follow_imports = "skip"
+
+[[tool.mypy.overrides]]
+module = "lerobot.*"
+ignore_errors = true
+
+[[tool.mypy.overrides]]
+module = "lerobot.envs.*"
+ignore_errors = false
+
+[[tool.mypy.overrides]]
+module = "lerobot.configs.*"
+ignore_errors = false
+
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = "lerobot.optim.*"
+ignore_errors = false
+
+[[tool.mypy.overrides]]
+module = "lerobot.cameras.*"
+ignore_errors = false
+
+[[tool.mypy.overrides]]
+module = "lerobot.motors.*"
+ignore_errors = false
