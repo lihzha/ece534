@@ -22,9 +22,9 @@ from typing import Any
 
 import numpy as np
 
-from lerobot.cameras.utils import make_cameras_from_configs
-from lerobot.motors import Motor, MotorCalibration, MotorNormMode
-from lerobot.motors.feetech import (
+from src.lerobot.hardware.cameras.utils import make_cameras_from_configs
+from src.lerobot.hardware.motors import Motor, MotorCalibration, MotorNormMode
+from src.lerobot.hardware.motors.feetech import (
     FeetechMotorsBus,
     OperatingMode,
 )

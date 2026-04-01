@@ -74,10 +74,10 @@ from pathlib import Path
 from pprint import pformat
 from typing import Any
 
-from lerobot.cameras import (  # noqa: F401
+from src.lerobot.hardware.cameras import (  # noqa: F401
     CameraConfig,  # noqa: F401
 )
-from lerobot.cameras.opencv.configuration_opencv import OpenCVCameraConfig  # noqa: F401
+from src.lerobot.hardware.cameras.opencv.configuration_opencv import OpenCVCameraConfig  # noqa: F401
 from lerobot.configs import parser
 from lerobot.configs.policies import PreTrainedConfig
 from lerobot.datasets.image_writer import safe_stop_image_writer
@@ -97,19 +97,13 @@ from lerobot.processor import (
     make_default_processors,
 )
 from lerobot.processor.rename_processor import rename_stats
-from lerobot.robots import (  # noqa: F401
-    Robot,
-    RobotConfig,
-    make_robot_from_config,
+from src.lerobot.hardware.robots import (  # noqa: F401
     so_follower,
 )
-from lerobot.teleoperators import (  # noqa: F401
-    Teleoperator,
-    TeleoperatorConfig,
-    make_teleoperator_from_config,
+from src.lerobot.hardware.teleoperators import (  # noqa: F401
     so_leader,
 )
-from lerobot.teleoperators.keyboard.teleop_keyboard import KeyboardTeleop
+from src.lerobot.hardware.teleoperators.keyboard.teleop_keyboard import KeyboardTeleop
 from lerobot.utils.constants import ACTION, OBS_STR
 from lerobot.utils.control_utils import (
     init_keyboard_listener,
@@ -126,6 +120,8 @@ from lerobot.utils.utils import (
     log_say,
 )
 from lerobot.utils.visualization_utils import init_rerun, log_rerun_data
+from src.lerobot.hardware.robots import Robot, RobotConfig, make_robot_from_config
+from src.lerobot.hardware.teleoperators import Teleoperator, TeleoperatorConfig, make_teleoperator_from_config
 
 
 @dataclass

@@ -31,21 +31,17 @@ from pprint import pformat
 
 import draccus
 
-from lerobot.cameras.opencv.configuration_opencv import OpenCVCameraConfig  # noqa: F401
-from lerobot.robots import (  # noqa: F401
-    Robot,
-    RobotConfig,
-    lekiwi,
-    make_robot_from_config,
+from src.lerobot.hardware.cameras.opencv.configuration_opencv import OpenCVCameraConfig  # noqa: F401
+from src.lerobot.hardware.robots import (  # noqa: F401
     so_follower,
 )
-from lerobot.teleoperators import (  # noqa: F401
-    TeleoperatorConfig,
-    make_teleoperator_from_config,
+from src.lerobot.hardware.teleoperators import (  # noqa: F401
     so_leader,
 )
 from lerobot.utils.import_utils import register_third_party_plugins
 from lerobot.utils.utils import init_logging
+from src.lerobot.hardware.robots import Robot, RobotConfig, lekiwi, make_robot_from_config
+from src.lerobot.hardware.teleoperators import TeleoperatorConfig, make_teleoperator_from_config
 
 
 @dataclass

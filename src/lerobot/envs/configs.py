@@ -19,8 +19,8 @@ from typing import Any
 import draccus
 
 from lerobot.configs.types import FeatureType, PolicyFeature
-from lerobot.robots import RobotConfig
-from lerobot.teleoperators.config import TeleoperatorConfig
+from src.lerobot.hardware.robots import RobotConfig
+from src.lerobot.hardware.teleoperators.config import TeleoperatorConfig
 from lerobot.utils.constants import (
     ACTION,
     LIBERO_KEY_EEF_MAT,

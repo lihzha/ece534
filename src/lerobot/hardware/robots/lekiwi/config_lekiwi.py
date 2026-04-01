@@ -14,8 +14,8 @@
 
 from dataclasses import dataclass, field
 
-from lerobot.cameras.configs import CameraConfig, Cv2Rotation
-from lerobot.cameras.opencv.configuration_opencv import OpenCVCameraConfig
+from src.lerobot.hardware.cameras.configs import CameraConfig, Cv2Rotation
+from src.lerobot.hardware.cameras.opencv.configuration_opencv import OpenCVCameraConfig
 
 from ..config import RobotConfig
 

@@ -18,7 +18,7 @@ from pathlib import Path
 
 import draccus
 
-from lerobot.motors import MotorCalibration
+from src.lerobot.hardware.motors import MotorCalibration
 from lerobot.processor import RobotAction, RobotObservation
 from lerobot.utils.constants import HF_LEROBOT_CALIBRATION, ROBOTS
 

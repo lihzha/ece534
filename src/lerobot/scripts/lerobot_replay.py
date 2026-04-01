@@ -50,10 +50,7 @@ from lerobot.datasets.lerobot_dataset import LeRobotDataset
 from lerobot.processor import (
     make_default_robot_action_processor,
 )
-from lerobot.robots import (  # noqa: F401
-    Robot,
-    RobotConfig,
-    make_robot_from_config,
+from src.lerobot.hardware.robots import (  # noqa: F401
     so_follower,
 )
 from lerobot.utils.constants import ACTION
@@ -63,6 +60,7 @@ from lerobot.utils.utils import (
     init_logging,
     log_say,
 )
+from src.lerobot.hardware.robots import Robot, RobotConfig, make_robot_from_config
 
 
 @dataclass

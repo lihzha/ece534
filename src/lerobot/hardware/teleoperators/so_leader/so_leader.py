@@ -17,8 +17,8 @@
 import logging
 import time
 
-from lerobot.motors import Motor, MotorCalibration, MotorNormMode
-from lerobot.motors.feetech import (
+from src.lerobot.hardware.motors import Motor, MotorCalibration, MotorNormMode
+from src.lerobot.hardware.motors.feetech import (
     FeetechMotorsBus,
     OperatingMode,
 )

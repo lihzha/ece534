@@ -58,7 +58,7 @@ from pprint import pformat
 
 import rerun as rr
 
-from lerobot.cameras.opencv.configuration_opencv import OpenCVCameraConfig  # noqa: F401
+from src.lerobot.hardware.cameras.opencv.configuration_opencv import OpenCVCameraConfig  # noqa: F401
 from lerobot.configs import parser
 from lerobot.processor import (
     RobotAction,
@@ -66,23 +66,18 @@ from lerobot.processor import (
     RobotProcessorPipeline,
     make_default_processors,
 )
-from lerobot.robots import (  # noqa: F401
-    Robot,
-    RobotConfig,
-    make_robot_from_config,
+from src.lerobot.hardware.robots import (  # noqa: F401
     so_follower,
 )
-from lerobot.teleoperators import (  # noqa: F401
-    Teleoperator,
-    TeleoperatorConfig,
-    keyboard,
-    make_teleoperator_from_config,
+from src.lerobot.hardware.teleoperators import (  # noqa: F401
     so_leader,
 )
 from lerobot.utils.import_utils import register_third_party_plugins
 from lerobot.utils.robot_utils import precise_sleep
 from lerobot.utils.utils import init_logging, move_cursor_up
 from lerobot.utils.visualization_utils import init_rerun, log_rerun_data
+from src.lerobot.hardware.robots import Robot, RobotConfig, make_robot_from_config
+from src.lerobot.hardware.teleoperators import Teleoperator, TeleoperatorConfig, keyboard, make_teleoperator_from_config
 
 
 @dataclass

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import importlib
-import logging
 from typing import Any, TypedDict
 
 try:
@@ -17,8 +16,6 @@ from lerobot.configs.policies import PreTrainedConfig
 from lerobot.configs.types import FeatureType
 from lerobot.datasets.lerobot_dataset import LeRobotDatasetMetadata
 from lerobot.datasets.utils import dataset_to_policy_features
-from lerobot.envs.configs import EnvConfig
-from lerobot.envs.utils import env_to_policy_features
 from lerobot.policies.act.configuration_act import ACTConfig
 from lerobot.policies.diffusion.configuration_diffusion import DiffusionConfig
 from lerobot.policies.pretrained import PreTrainedPolicy
@@ -177,8 +174,7 @@ def make_pre_post_processors(
 
 def make_policy(
     cfg: PreTrainedConfig,
-    ds_meta: LeRobotDatasetMetadata | None = None,
-    env_cfg: EnvConfig | None = None,
+    ds_meta: LeRobotDatasetMetadata,
     rename_map: dict[str, str] | None = None,
 ) -> PreTrainedPolicy:
     """
@@ -188,43 +184,26 @@ def make_policy(
         cfg: The configuration for the policy to be created. If `cfg.pretrained_path` is
              set, the policy will be loaded with weights from that path.
         ds_meta: Dataset metadata used to infer feature shapes and types.
-        env_cfg: Environment configuration used to infer feature shapes and types.
-                 One of `ds_meta` or `env_cfg` must be provided.
         rename_map: Optional mapping of dataset or environment feature keys to match
                  expected policy feature names.
 
     Returns:
         An instantiated and device-placed policy model.
     """
-    if bool(ds_meta) == bool(env_cfg):
-        raise ValueError("Either one of a dataset metadata or a sim env must be provided.")
-
     policy_cls = get_policy_class(cfg.type)
 
     kwargs = {}
-    if ds_meta is not None:
-        features = dataset_to_policy_features(ds_meta.features)
-    else:
-        if not cfg.pretrained_path:
-            logging.warning(
-                "You are instantiating a policy from scratch and its features are parsed from an environment "
-                "rather than a dataset. Normalization modules inside the policy will have infinite values "
-                "by default without stats from a dataset."
-            )
-        if env_cfg is None:
-            raise ValueError("env_cfg cannot be None when ds_meta is not provided")
-        features = env_to_policy_features(env_cfg)
+    features = dataset_to_policy_features(ds_meta.features)
 
     cfg.output_features = {key: ft for key, ft in features.items() if ft.type is FeatureType.ACTION}
     if not cfg.input_features:
         cfg.input_features = {key: ft for key, ft in features.items() if key not in cfg.output_features}
     kwargs["config"] = cfg
 
-    if ds_meta is not None and hasattr(ds_meta, "stats"):
+    if hasattr(ds_meta, "stats"):
         kwargs["dataset_stats"] = ds_meta.stats
 
-    if ds_meta is not None:
-        kwargs["dataset_meta"] = ds_meta
+    kwargs["dataset_meta"] = ds_meta
 
     if not cfg.pretrained_path and cfg.use_peft:
         raise ValueError(

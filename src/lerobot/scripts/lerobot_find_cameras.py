@@ -36,9 +36,9 @@ from typing import Any
 import numpy as np
 from PIL import Image
 
-from lerobot.cameras.configs import ColorMode
-from lerobot.cameras.opencv.camera_opencv import OpenCVCamera
-from lerobot.cameras.opencv.configuration_opencv import OpenCVCameraConfig
+from src.lerobot.hardware.cameras.configs import ColorMode
+from src.lerobot.hardware.cameras.opencv.camera_opencv import OpenCVCamera
+from src.lerobot.hardware.cameras.opencv.configuration_opencv import OpenCVCameraConfig
 
 logger = logging.getLogger(__name__)
 
