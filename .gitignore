@@ -177,3 +177,5 @@ outputs/
 *.urdf
 *.xml
 *.part
+
+imitation_data_trial_pickup_1/

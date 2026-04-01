@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "lerobot"
 version = "0.4.5"
 description = "Imitation Learning for Real-World Robotics"
-requires-python = ">=3.12"
+requires-python = ">=3.10"
 
 dependencies = [
     # Hugging Face

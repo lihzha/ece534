@@ -21,7 +21,7 @@ from collections import deque
 from collections.abc import Iterable, Iterator
 from pathlib import Path
 from pprint import pformat
-from typing import Any
+from typing import Any, Generic, TypeVar
 
 import datasets
 import numpy as np
@@ -1216,6 +1216,9 @@ def find_float_index(target, float_list, threshold=1e-6):
     return -1
 
 
+T = TypeVar("T")
+
+
 class LookBackError(Exception):
     """
     Exception raised when trying to look back in the history of a Backtrackable object.
@@ -1232,7 +1235,7 @@ class LookAheadError(Exception):
     pass
 
 
-class Backtrackable[T]:
+class Backtrackable(Generic[T]):
     """
     Wrap any iterator/iterable so you can step back up to `history` items
     and look ahead up to `lookahead` items.
